@@ -1,0 +1,144 @@
+<app-alert class="p-3" [alertType]="'Error'" [message]="'helo from client proj'"></app-alert>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success">
+                Client List
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Sr No</th>
+                                    <th>Company Name</th>
+                                    <th>Person Name</th>
+                                    <th>contactNo</th>
+                                    <th>city</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                 @for(item of projectList(); track $index){
+                                    <tr>
+                                        <td>{{$index+1}}</td>
+                                        <td>{{item.clientName}}</td> 
+                                        <td>{{item.projectName}}</td>
+                                        <td>{{item.empName}}</td>
+                                        <td>{{item.startDate | date:'d-MMM-yyyy'}}</td>
+                                        <td>
+                                            <button class="btn btn-primary"
+                                            >Edit</button>
+                                            <button class="btn btn-danger"
+                                            >Delete</button>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success">
+                    New Client
+                </div>
+                <div class="card-body">
+                    <form [formGroup] = "projectForm">
+                        <div class="row">
+                        <div class="col-6">
+                            <label for="">projectName</label>
+                            <input type="text" 
+                            
+                            formControlName = "projectName"
+                             class="form-control">
+                           <div class="text-danger">
+                            @if(projectForm.controls['projectName'].touched){
+                                @if(projectForm.controls['projectName'].errors?.['required']){
+                                <span>This is required</span>
+                            }
+                                @if(projectForm.controls['projectName'].errors?.['minlength']){
+                                <span>Min 5 char required</span>
+                            }
+                            }
+                           
+                           </div>
+                            
+                        </div>
+
+                        <div class="col-6">
+                            <label for="">startDate</label>
+                            <input type="date"  formControlName = "startDate"                            
+                            class="form-control">
+                        </div>
+
+                        <div class="col-6">
+                            <label for="">expectedEndDate</label>
+                            <input type="date" formControlName = "expectedEndDate" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">contactPerson</label>
+                            <input type="text" formControlName = "contactPerson"class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">contactPersonContactNo</label>
+                            <input type="text" formControlName = "contactPersonContactNo"class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">contactPersonEmailId</label>
+                            <input type="text" formControlName = "contactPersonEmailId"class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">totalEmpWorking</label>
+                            <input type="text"formControlName = "totalEmpWorking" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">projectCost</label>
+                            <input type="text" formControlName = "projectCost" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">projectDetails</label>
+                            <input type="text"formControlName = "projectDetails" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="">Select Client</label>
+                            <select formControlName = "clientId" class="form-control">
+                                <option value="">Select Client</option>
+                                @for(item of clientList;track $index){
+                                    <option [value]="item.clientId">{{item.companyName}}</option>
+                                }
+                                </select>
+                        </div>
+                         <div class="col-6">
+                            <label for="">Lead By</label>
+                            <select formControlName = "leadByEmpId" class="form-control">
+                                <option value="">Select employee</option>
+                                @for(item of employeeList;track $index){
+                                    <option [value]="item.empId">{{item.empName}} - {{item.empCode}}</option>
+                                }
+                               </select>
+                        </div>                       
+                    </div>
+                    </form>
+                    
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <button class="btn btn-secondary">Reset</button>
+                        </div>
+                        <div class="col-6 text-center">
+                            <button class="btn btn-success"
+                            [disabled]="projectForm.invalid"
+                          (click)="onSaveProject()"
+                         >save
+                                 </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

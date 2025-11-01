@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">WebSiteName</a>
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active">Home</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/master" routerLinkActive="active">Master</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/employee" routerLinkActive="active">Employee</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/clientcomp" routerLinkActive="active">Client</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/client-project" routerLinkActive="active">ClientProjects</a></li>
+    </ul>
+    <form class="d-flex">
+      <input class="form-control me-2" type="search" placeholder="Search">
+      <button class="btn btn-outline-light" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+
+
+
+<div class="container">
+<router-outlet></router-outlet>
+</div>
